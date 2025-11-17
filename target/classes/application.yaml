@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: spring-ai-workshop
+  ai:
+    chat:
+      client:
+        enabled: true
+
+    model:
+      chat: google-genai
+
+    google:
+      genai:
+        api-key: ${GOOGLE_GENAI_KEY}
+        chat:
+          max-tokens: 1024
+    anthropic:
+      api-key: YOUR_ANTHROP
