@@ -9,19 +9,16 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
 @RestController
-public class ChatController {
+public class OpenAiChatController {
 
     private final ChatClient chatClient;
 
-    /*public ChatController(ChatClient.Builder chatClient) {
-        this.chatClient = chatClient.build();
-    }*/
-
-    public ChatController(@Qualifier("googleChatClient") ChatClient chatClient) {
+    public OpenAiChatController(@Qualifier("openAiChatClient") ChatClient chatClient) {
         this.chatClient = chatClient;
     }
 
-    @GetMapping("/chat")
+    // blocking call
+    @GetMapping("/v1/chat")
     public String chat(){
         return chatClient
                 .prompt()
@@ -30,7 +27,7 @@ public class ChatController {
                 .content();
 
     }
-
+    // non-blocking call
     @GetMapping( value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> stream(){
         return chatClient
@@ -39,7 +36,7 @@ public class ChatController {
                 .stream()
                 .content();
     }
-
+    // ChatResponse
     @GetMapping("/joke")
     public ChatResponse joke(){
         return chatClient

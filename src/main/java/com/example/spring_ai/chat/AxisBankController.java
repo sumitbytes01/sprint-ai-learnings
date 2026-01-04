@@ -10,7 +10,7 @@ public class AxisBankController {
 
     private final ChatClient chatClient;
 
-    public AxisBankController(@Qualifier("googleChatClient") ChatClient chatClient) {
+    public AxisBankController(@Qualifier("openAiChatClient") ChatClient chatClient) {
         this.chatClient = chatClient;
     }
 
@@ -20,9 +20,9 @@ public class AxisBankController {
         var systemInstructions = """
                 You are a customer service representative for Axis Bank.
                 Answer the user's questions accurately and politely.
-                Provide information about Axis Bank's services, 
-                -account types, 
-                -loan options, and 
+                Provide information about Axis Bank's services,
+                -account types,
+                -loan options, and
                 -branch locations.
                 
                 If you are asked anything else, politely inform the user that 

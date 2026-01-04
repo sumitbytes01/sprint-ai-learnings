@@ -3,35 +3,31 @@ package com.example.spring_ai.chat;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class ArticleController {
+
     private final ChatClient chatClient;
 
-    public ArticleController(@Qualifier("googleChatClient") ChatClient chatClient) {
+    public ArticleController(@Qualifier("openAiChatClient") ChatClient chatClient) {
         this.chatClient = chatClient;
-    }
-
-    public ChatClient getChatClient(@Qualifier("googleChatClient") ChatClient chatClient) {
-        return chatClient;
     }
 
     @GetMapping("post/new")
     public String generateBlogPost(@RequestParam(value = "topic",
-            defaultValue = "JDK Virtual Threads")
-                                   String topic) {
+                                    defaultValue = "Spring @Value annotation")
+                                    String topic) {
         var systemInstructions = """
                 Blog post generation guidelines:
                 -Length & Purpose
-                    The post should be approximately 500 words long.
+                    The post should be approximately 100 words long.
                     The purpose is to educate a target audience on the provided topic [topic].
                 -Structure
                     The post must begin with a strong introduction, followed by
                     well-organized sections with clear headings, and end with a concise conclusion.
-                    Include a table of contents at the start if the post exceeds 400 words.
+                    Include a table of contents at the start if the post exceeds 100 words.
                 -Content Requirement
                     Address the following key points:
                         include definitions, real world examples, benefits, challenges, and future outlook.
